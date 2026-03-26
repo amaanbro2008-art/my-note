@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>For Afreena ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: #000000; /* full black */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #f5f5f5;
+  font-family: 'Courier New', monospace;
+  overflow-x: hidden;
+}
+
+h2 {
+  margin-top: 50px;
+  text-shadow: 0 0 15px #fff; 
+}
+
+input, button {
+  padding: 12px 20px;
+  font-size: 16px;
+  background: rgba(255,255,255,0.05);
+  color: #f5f5f5;
+  border: 1px solid #888;
+  border-radius: 5px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+input:focus, button:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #fff;
+}
+
+#message {
+  margin-top: 50px;
+  max-width: 800px;
+  text-align: left;
+  line-height: 1.8;
+  white-space: pre-line;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px #fff, 0 0 20px #aaa;
+  opacity: 0;
+  padding: 0 20px;
+}
+
+.fade {
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Flip card styling */
+.flip-container {
+  perspective: 1000px;
+  margin-top: 50px;
+  display: none; /* hidden initially */
+  justify-content: center;
+}
+
+.flip-card {
+  width: 80vw;        /* responsive width */
+  max-width: 800px;
+  aspect-ratio: 16/9; /* keeps image ratio, change to match your image */
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  cursor: pointer;
+  position: relative;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Front: white with subtle glow */
+.flip-card .front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffffff; 
+  border-radius: 10px;
+  box-shadow: 0 0 20px #fff;
+  backface-visibility: hidden;
+  animation: pulseGlow 2s infinite;
+}
+
+/* Glow pulse animation */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px #fff; }
+  50% { box-shadow: 0 0 30px #fff; }
+  100% { box-shadow: 0 0 10px #fff; }
+}
+
+/* Back: image fills card and keeps aspect ratio */
+.flip-card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  object-fit: contain;  /* show whole image without cropping */
+  display: block;
+  background: #000; /* black behind the image */
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 id="title">Enter Password</h2>
+
+<input type="password" id="password" placeholder="Type here...">
+<br>
+<button id="enterBtn">Enter</button>
+
+<p id="message"></p>
+
+<!-- Flip card container for final image -->
+
+<div class="flip-container" id="flipContainer">
+  <div id="flipCard" class="flip-card">
+    <div class="front"></div> <!-- white cover with glow -->
+    <img class="back" src="your-image.jpg" alt="Final Image"> <!-- replace with your JPG/PNG image -->
+  </div>
+</div>
+
+<!-- Typing sound -->
+
+<audio id="typeSound" src="type.wav"></audio>
+
+<!-- Background music -->
+
+<audio id="bgMusic" src="bgmusic.mp3" loop></audio>
+
+<script>
+const correctPassword = "OLAF"; // change to your password
+
+const text = `HEYYYY, SOOOO been long i guess...
+
+Sooo this is the END of the year iggg, OUR 2 years of school life comes to an end hereee, time goess pretty fast indeed...
+
+We both have had our ups and down together and as individual personalities and yeahh I still remember the first day we started talking — it was me, you, Sagar and Aaliya...
+
+And I remember giving you chocolates, the laughs we shared together, the good time we had during the Annual Day practice, the moments we shared before our dance...
+
+AND HOW CAN I FORGET — you trying not to DIE out of breath 😭 all of us guys running to get you a stabilizer (whatever that breathing stuff is called...)
+
+AHHHH thinking back it was pretty fun...
+
+And let’s not forget the FUSSS we had with Suji, the nights we spent talking about random stuff, sending reels, getting TEAAA!!!
+
+Those moments are never coming back...
+
+AND HOW CAN WE FORGET OUR SCHOOL TRIP?? That was the most fun I’ve had in my school life tbh.
+
+And yeah 2024 ended like that with a big surprise on the last week of December 💀 hehehe...
+
+Class 11 was peak frr...
+
+Then began 12th — it was really fun even though we all had a lot going on with everyone in the world 😭
+
+Yaar everything went so quick... even though I came to school once every 4 days, it was fun...
+
+I’ve never had this much fun in years... actually ever in my life...
+
+Senior years of HIGH SCHOOL WAS LITTTTT!!!!
+
+Hehe... and yeah that’s that...
+
+Now for you —
+
+I appreciate you for having my back through the months... really means a lot.
+
+Even though I was a huge mess maker (still don’t know why), you dealt with me...
+
+THANK YOU SOOO SOOOOO MUCH FOR THAT 💖
+
+MWAHHH MWAHHH
+
+And yaar thank you for hearing me yap about my game stuff and my nerdy shits and never complaining...
+
+Today is 26 March 2026 btw...
+
+Yesterday I told you I’m planning something and gave you a hint:
+“I don’t like it but I’ll do it” — this is that 😭
+
+Yeah this involves programming sooo mehhh not a BIG FAN 😂
+
+And thank you for the birthday present and the pictures — it really means the world to me...
+
+DO YOU WANNA BUILD A SNOWMANNNN!!! hehe that was FUNN!!
+
+I’m just yapping at this point 💀
+
+When you’re reading this, our farewell is probably over...
+
+So yeah... hoping to see you somewhere again in the future...
+
+THE WORLD IS ROUND — we’ll meet somewhere again...
+
+Or maybe we’ll prove “The Theory of Last Meeting” 😭 (I saw that on Insta lol)
+
+I choose the first one hehe...
+
+Afreeeeyeee you are an AMAZING friend and a really supportive one too...
+
+Don’t lose your SPARK ✨ stay shining...
+
+Go out there and find the best for you...
+
+And in the future, if you ever feel bored — you can always text or call me, I’ll be around...
+
+I know I’m not the best listener but heyyy I TRY 😭
+
+I’m sorry I never understood you properly... but it’s okayyy...
+
+LET IT GOOOO, LET IT GOOOOO!!! ❄️
+
+Sooo yeahhh that’s all...
+
+AND THIS IS REALLY REALLY THE LAST PIECE OF WRITING I’M GONNA GIVE YOU...
+
+Ahhh my eyes are full...
+
+OKAYYYYY
+
+BYEEEEE AFREEEEEYEEEE
+
+-with lots of love, Amaan
+
+(Signing out for the last time...)
+
+GOODBYE......`;
+const passwordInput = document.getElementById("password");
+const enterBtn = document.getElementById("enterBtn");
+const messageDiv = document.getElementById("message");
+const title = document.getElementById("title");
+const bgMusic = document.getElementById("bgMusic");
+const flipCard = document.getElementById("flipCard");
+const flipContainer = document.getElementById("flipContainer");
+
+bgMusic.volume = 0.1; // soft background music
+
+enterBtn.addEventListener("click", () => {
+  const input = passwordInput.value;
+
+  if(input === correctPassword){
+    passwordInput.style.display = "none";
+    enterBtn.style.display = "none";
+    title.style.display = "none";
+
+    bgMusic.play().catch(e => console.log("Music autoplay blocked:", e));
+
+    messageDiv.classList.remove("fade"); // reset fade
+    messageDiv.classList.add("fade");
+    setTimeout(typeMessage, 500);
+  } else {
+    messageDiv.innerText = "hehe TRY AGAIN!!!";
+    messageDiv.classList.remove("fade");
+    messageDiv.style.opacity = "1";
+  }
+});
+
+function typeMessage(){
+  let i = 0;
+  messageDiv.innerHTML = "";
+  flipContainer.style.display = "none"; // hide flip card initially
+
+  function type(){
+    if(i < text.length){
+      messageDiv.innerHTML += text.charAt(i);
+
+      if(i % 3 === 0){
+        const typeSound = document.getElementById("typeSound");
+        typeSound.volume = 0.08; // soft typing sound
+        try { typeSound.currentTime = 0; typeSound.play(); } catch(e) {}
+      }
+
+      if(text.charAt(i) === "." || text.charAt(i) === "\n"){
+        setTimeout(type, 400);
+      } else {
+        setTimeout(type, 60);
+      }
+
+      i++;
+    } else {
+      // typing finished
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+
+      flipContainer.style.display = "flex"; // reveal flip card after typing ends
+    }
+  }
+
+  type();
+}
+
+// Flip card interaction
+flipCard.addEventListener("click", () => {
+  flipCard.classList.toggle("flipped");
+});
+</script>
+
+</body>
+</html>
